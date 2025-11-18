@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speaker Speed Controller</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Tab Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="current-video">Current Video</button>
+      <button class="tab-btn" data-tab="speakers">Speakers</button>
+    </div>
+
+    <!-- Current Video Tab -->
+    <div class="tab-content active" id="current-video">
+      <div id="video-info" class="video-info">
+        <div id="no-video" class="notice">Open a YouTube video to start</div>
+        <div id="video-details" style="display: none;">
+          <h3 id="video-title">Video Title</h3>
+          <p class="video-id">ID: <span id="video-id"></span></p>
+        </div>
+      </div>
+
+      <div id="segment-controls" style="display: none;">
+        <div class="mark-segment-section">
+          <h4>Mark Speaker Segment</h4>
+          <div class="form-group">
+            <label for="speaker-select">Speaker:</label>
+            <select id="speaker-select">
+              <option value="">Select speaker...</option>
+            </select>
+          </div>
+          <button id="mark-segment-btn" class="btn btn-primary">Mark Segment</button>
+          <p class="hint" id="current-time">Current time: 0:00</p>
+        </div>
+
+        <div class="segments-list">
+          <h4>Segments <span id="segment-count">(0)</span></h4>
+          <div id="segments-container">
+            <p class="notice">No segments marked yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Speakers Tab -->
+    <div class="tab-content" id="speakers">
+      <div class="add-speaker-section">
+        <h4>Add Speaker</h4>
+        <div class="form-group">
+          <label for="speaker-name">Name:</label>
+          <input type="text" id="speaker-name" placeholder="Speaker name">
+        </div>
+        <div class="form-group">
+          <label for="speaker-speed">Default Speed:</label>
+          <input type="number" id="speaker-speed" min="0.25" max="3" step="0.25" value="1.5">
+        </div>
+        <button id="add-speaker-btn" class="btn btn-primary">Add Speaker</button>
+      </div>
+
+      <div class="speakers-list">
+        <h4>All Speakers <span id="speaker-count">(0)</span></h4>
+        <div id="speakers-container">
+          <p class="notice">No speakers created yet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
